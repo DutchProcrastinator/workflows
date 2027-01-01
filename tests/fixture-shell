@@ -1,0 +1,3 @@
+#!/bin/sh
+# Synthetic extensionless script for the shell check self-test.
+echo ok

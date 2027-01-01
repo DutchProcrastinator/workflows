@@ -61,8 +61,20 @@ jobs:
     uses: DutchProcrastinator/workflows/.github/workflows/userscript-check.yml@v1
 ```
 
+## Shell check
+`shell-check.yml` checks every tracked file with a `sh`, `bash` or `dash` shebang, and every
+`.sh` or `.bash` file without a shebang (as bash). Each gets a syntax check (`-n`) and ShellCheck
+at error severity. `gradlew` is skipped. Scripts are never run, the token is read-only and there
+are no inputs. A run that finds no shell scripts fails.
+
+```yaml
+jobs:
+  check:
+    uses: DutchProcrastinator/workflows/.github/workflows/shell-check.yml@v1
+```
+
 ## Versioning
-Each release has a fixed tag (`v1.4.0`). `v1` moves to the latest compatible release.
+Each release has a fixed tag (`v1.5.0`). `v1` moves to the latest compatible release.
 
 ## License
 GPL-3.0-or-later, see `LICENSE`.

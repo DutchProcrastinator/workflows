@@ -22,3 +22,5 @@ jobs:
     uses: ./.github/workflows/lua-test.yml
   userscript:
     uses: ./.github/workflows/userscript-check.yml
+  shell:
+    uses: ./.github/workflows/shell-check.yml
