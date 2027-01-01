@@ -20,3 +20,5 @@ jobs:
       pip-install: "-r requirements.txt"
   lua:
     uses: ./.github/workflows/lua-test.yml
+  userscript:
+    uses: ./.github/workflows/userscript-check.yml

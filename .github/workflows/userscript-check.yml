@@ -1,0 +1,32 @@
+name: Userscript check
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check userscripts
+        run: |
+          # The scripts are only parsed, never run.
+          mapfile -d '' files < <(git ls-files -z -- '*.user.js')
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::error::No *.user.js files found"
+            exit 1
+          fi
+          failed=0
+          for file in "${files[@]}"; do
+            echo "== $file"
+            node --check "./$file" || failed=1
+            if ! sed -n '/==UserScript==/,/==\/UserScript==/p' "$file" |
+                grep -qE '^//[[:space:]]*@version[[:space:]]+[^[:space:]]'; then
+              echo "::error file=$file::No @version line in the metadata block"
+              failed=1
+            fi
+          done
+          exit $failed

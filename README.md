@@ -50,8 +50,19 @@ jobs:
 
 Use it in the same kind of caller file as above.
 
+## Userscript check
+`userscript-check.yml` parses every `*.user.js` in the repository with `node --check` and requires
+a `@version` line in its metadata block. It never runs the scripts, has a read-only token and no
+inputs. A run that finds no userscripts fails.
+
+```yaml
+jobs:
+  check:
+    uses: DutchProcrastinator/workflows/.github/workflows/userscript-check.yml@v1
+```
+
 ## Versioning
-Each release has a fixed tag (`v1.3.0`). `v1` moves to the latest compatible release.
+Each release has a fixed tag (`v1.4.0`). `v1` moves to the latest compatible release.
 
 ## License
 GPL-3.0-or-later, see `LICENSE`.
