@@ -11,3 +11,6 @@
   No test files fails the run.
 - 2027-01-01: `userscript-check.yml` (`v1.4.0`) parses `*.user.js` and requires `@version`; no
   package installs, scripts never run. Version bumps are not checked.
+- 2027-01-01: `shell-check.yml` (`v1.5.0`) runs `-n` and ShellCheck at error severity on `sh`,
+  `bash` and `dash` scripts, found by shebang or `.sh`/`.bash` extension; `gradlew` is skipped.
+  No inputs, scripts never run. No scripts fails the run.
