@@ -4,8 +4,8 @@
   - `python-test.yml`: optional directory, pytest, pip and Playwright inputs (see `README.md`).
   - `lua-test.yml`: LuaJIT, every `tests/test_*.lua`, no inputs. Callers: `ffxi-auto-engage`,
     `ffxi-now-playing`, `inventory-helper`.
-  - `userscript-check.yml`: `node --check` and `@version` on every `*.user.js`, no inputs, no
-    caller yet.
+  - `userscript-check.yml`: `node --check` and `@version` on every `*.user.js`, no inputs, first
+    caller: `humble-auto-reveal`.
 - `selftest.yml` runs all three on every push and pull request: Python without and with pytest on
   `test_fixture*.py` plus the directory and pip inputs on `selftest/`, Lua and the userscript
   check on `tests/`.
