@@ -9,3 +9,5 @@
   Values reach the shell through environment variables. Defaults keep the `v1.1.0` behaviour.
 - 2027-01-01: separate `lua-test.yml` (`v1.3.0`): LuaJIT, as Windower uses Lua 5.1, and no inputs.
   No test files fails the run.
+- 2027-01-01: `userscript-check.yml` (`v1.4.0`) parses `*.user.js` and requires `@version`; no
+  package installs, scripts never run. Version bumps are not checked.
