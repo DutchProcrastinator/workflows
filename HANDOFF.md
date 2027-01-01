@@ -6,7 +6,7 @@
     `ffxi-now-playing`, `inventory-helper`.
   - `userscript-check.yml`: `node --check` and `@version` on every `*.user.js`, no inputs, called by
     all seven userscript repos.
-- `shell-check.yml`: `-n` and ShellCheck errors on shell scripts, no inputs, no callers yet.
+- `shell-check.yml`: `-n` and ShellCheck errors on shell scripts, no inputs. Callers: `pc-bot`.
 - `selftest.yml` runs all four on every push and pull request: Python without and with pytest on
   `test_fixture*.py` plus the directory and pip inputs on `selftest/`, Lua and the userscript
   check on `tests/`.
