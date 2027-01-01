@@ -1,0 +1,21 @@
+name: Python tests
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        type: string
+        default: "3.14"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ inputs.python-version }}
+      - run: python -m unittest
