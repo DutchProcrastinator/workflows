@@ -12,3 +12,9 @@ jobs:
     uses: ./.github/workflows/python-test.yml
     with:
       pytest-version: "9.1.1"
+  inputs:
+    uses: ./.github/workflows/python-test.yml
+    with:
+      working-directory: selftest
+      test-directory: tests
+      pip-install: "-r requirements.txt"

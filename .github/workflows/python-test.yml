@@ -8,12 +8,27 @@ on:
       pytest-version:
         type: string
         default: ""
+      working-directory:
+        type: string
+        default: "."
+      test-directory:
+        type: string
+        default: ""
+      pip-install:
+        type: string
+        default: ""
+      playwright-browsers:
+        type: string
+        default: ""
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ${{ inputs.working-directory }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,10 +40,21 @@ jobs:
         env:
           # Not PYTEST_VERSION: pytest sets that variable itself.
           PYTEST_PIN: ${{ inputs.pytest-version }}
+          PIP_ARGS: ${{ inputs.pip-install }}
+          BROWSERS: ${{ inputs.playwright-browsers }}
+          TEST_DIR: ${{ inputs.test-directory }}
         run: |
+          set -f  # PIP_ARGS and BROWSERS are split into words, never expanded as file patterns
+          if [ -n "$PIP_ARGS$PYTEST_PIN" ]; then
+            python -m pip install $PIP_ARGS ${PYTEST_PIN:+"pytest==$PYTEST_PIN"}
+          fi
+          if [ -n "$BROWSERS" ]; then
+            python -m playwright install --with-deps $BROWSERS
+          fi
           if [ -n "$PYTEST_PIN" ]; then
-            python -m pip install "pytest==$PYTEST_PIN"
-            python -m pytest
+            python -m pytest -rs ${TEST_DIR:+"$TEST_DIR"}
+          elif [ -n "$TEST_DIR" ]; then
+            python -m unittest discover -s "$TEST_DIR"
           else
             python -m unittest
           fi

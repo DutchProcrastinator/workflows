@@ -4,3 +4,6 @@
 - 2027-01-01: fixed tags per release (`v1.0.0`), `v1` moves to the latest compatible one.
 - 2027-01-01: optional `pytest-version` input. Empty keeps `unittest`; set, that pytest version is
   installed and run.
+- 2027-01-01: optional `working-directory`, `test-directory`, `pip-install` and
+  `playwright-browsers` inputs (`v1.2.0`), needed by callers with subfolders or dependencies.
+  Values reach the shell through environment variables. Defaults keep the `v1.1.0` behaviour.
