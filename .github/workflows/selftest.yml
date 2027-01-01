@@ -6,5 +6,9 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  unittest:
     uses: ./.github/workflows/python-test.yml
+  pytest:
+    uses: ./.github/workflows/python-test.yml
+    with:
+      pytest-version: "9.1.1"
