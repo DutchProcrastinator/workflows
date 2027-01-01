@@ -7,3 +7,5 @@
 - 2027-01-01: optional `working-directory`, `test-directory`, `pip-install` and
   `playwright-browsers` inputs (`v1.2.0`), needed by callers with subfolders or dependencies.
   Values reach the shell through environment variables. Defaults keep the `v1.1.0` behaviour.
+- 2027-01-01: separate `lua-test.yml` (`v1.3.0`): LuaJIT, as Windower uses Lua 5.1, and no inputs.
+  No test files fails the run.
