@@ -18,3 +18,5 @@ jobs:
       working-directory: selftest
       test-directory: tests
       pip-install: "-r requirements.txt"
+  lua:
+    uses: ./.github/workflows/lua-test.yml

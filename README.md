@@ -37,8 +37,21 @@ For pytest, add this to the `test` job:
       pytest-version: "9.1.1"
 ```
 
+## Lua tests
+`lua-test.yml` installs LuaJIT and runs every `tests/test_*.lua` from the repository root,
+one file at a time, with a read-only token. A test file fails by exiting with a non-zero status.
+A run that finds no test files fails. It has no inputs.
+
+```yaml
+jobs:
+  test:
+    uses: DutchProcrastinator/workflows/.github/workflows/lua-test.yml@v1
+```
+
+Use it in the same kind of caller file as above.
+
 ## Versioning
-Each release has a fixed tag (`v1.2.0`). `v1` moves to the latest compatible release.
+Each release has a fixed tag (`v1.3.0`). `v1` moves to the latest compatible release.
 
 ## License
 GPL-3.0-or-later, see `LICENSE`.
